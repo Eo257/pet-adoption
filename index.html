@@ -9,6 +9,10 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="다시봄 보호소 입양 안내">
   <meta property="og:description" content="다시봄 보호소 아이들의 성격과 건강을 비교하고 입양 절차와 문의 방법을 확인하세요.">
+  <style>
+    /* 선택한 필터 표시 (꾸미기는 3단계에서) */
+    button[aria-pressed="true"] { border: 3px solid #000000; font-weight: 700; }
+  </style>
 </head>
 <body>
 
@@ -23,11 +27,10 @@
     <section id="animals" aria-labelledby="animals-title">
       <h2 id="animals-title">아이들</h2>
 
-      <!-- 필터 동작은 2단계(기능)에서 -->
       <div role="group" aria-label="동물 구분 필터">
-        <button type="button">전체</button>
-        <button type="button">강아지</button>
-        <button type="button">고양이</button>
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" data-filter="dog" aria-pressed="false">강아지</button>
+        <button type="button" data-filter="cat" aria-pressed="false">고양이</button>
       </div>
 
       <article id="choco" data-type="dog" aria-labelledby="choco-name">
@@ -86,11 +89,33 @@
       <h2 id="contact-title">문의</h2>
       <dl>
         <dt>카카오톡 채널</dt><dd>"다시봄"</dd>
-        <dt>전화</dt><dd>02-000-0000</dd>
+        <dt>전화</dt><dd><a href="tel:02-000-0000">02-000-0000</a></dd>
       </dl>
     </section>
 
   </main>
+
+  <script>
+    'use strict';
+
+    const buttons = [...document.querySelectorAll('#animals button[data-filter]')];
+    const cards = [...document.querySelectorAll('#animals article')];
+
+    // 고른 구분(all, dog, cat)에 맞는 카드만 보여 주고, 선택한 버튼을 표시한다.
+    function applyFilter(type) {
+      for (const card of cards) {
+        card.hidden = type !== 'all' && card.dataset.type !== type;
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === type));
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter));
+    }
+    applyFilter('all');
+  </script>
 
 </body>
 </html>
