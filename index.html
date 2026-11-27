@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFE8CC">
   <title>다시봄 보호소 입양 안내</title>
   <meta name="description" content="다시봄 보호소 아이들의 성격과 건강을 비교하고 입양 절차와 문의 방법을 확인하세요.">
   <meta property="og:type" content="website">
@@ -10,8 +11,162 @@
   <meta property="og:title" content="다시봄 보호소 입양 안내">
   <meta property="og:description" content="다시봄 보호소 아이들의 성격과 건강을 비교하고 입양 절차와 문의 방법을 확인하세요.">
   <style>
-    /* 선택한 필터 표시 (꾸미기는 3단계에서) */
-    button[aria-pressed="true"] { border: 3px solid #000000; font-weight: 700; }
+    :root {
+      --bg: #FFF8F0;
+      --card: #FFFFFF;
+      --accent: #C2410C;
+      --soft: #FFE8CC;
+      --ink: #3B2A1E;
+      --photo: #D9D9D9;
+      /* 발바닥 모양: 색은 쓰는 곳에서 정한다 */
+      --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='11' cy='29' rx='7' ry='9' transform='rotate(-25 11 29)'/%3E%3Cellipse cx='24' cy='14' rx='7' ry='10' transform='rotate(-8 24 14)'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='10' transform='rotate(8 40 14)'/%3E%3Cellipse cx='53' cy='29' rx='7' ry='9' transform='rotate(25 53 29)'/%3E%3Cpath d='M32 29c-9 0-19 12-19 21 0 6 5 9 10 8 3-1 6-2 9-2s6 1 9 2c5 1 10-2 10-8 0-9-10-21-19-21z'/%3E%3C/svg%3E");
+      /* 강아지 얼굴 */
+      --dog: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' stroke='%233B2A1E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='32' cy='34' r='23' fill='%23F6D7A7'/%3E%3Cellipse cx='11' cy='28' rx='8' ry='17' transform='rotate(24 11 28)' fill='%238B5A2B'/%3E%3Cellipse cx='53' cy='28' rx='8' ry='17' transform='rotate(-24 53 28)' fill='%238B5A2B'/%3E%3Cellipse cx='32' cy='43' rx='12' ry='10' fill='%23FFF4E3' stroke='none'/%3E%3Cg fill='%233B2A1E' stroke='none'%3E%3Ccircle cx='24' cy='31' r='3.4'/%3E%3Ccircle cx='40' cy='31' r='3.4'/%3E%3Cellipse cx='32' cy='39' rx='5' ry='3.6'/%3E%3C/g%3E%3Cpath d='M29 47c0 8 6 8 6 0' fill='%23F28B82'/%3E%3Cpath d='M32 42v4M24 45c2 3 6 3 8 1 2 2 6 2 8-1' fill='none'/%3E%3C/svg%3E");
+      /* 고양이 얼굴 */
+      --cat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' stroke='%233B2A1E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 32 11 7l19 12zM54 32 53 7 34 19z' fill='%23E9E6E2'/%3E%3Cpath d='M15 22l.5-8 7 4.5zM49 22l-.5-8-7 4.5z' fill='%23F7A8A0' stroke='none'/%3E%3Cellipse cx='32' cy='37' rx='23' ry='20' fill='%23E9E6E2'/%3E%3Cg fill='%233B2A1E' stroke='none'%3E%3Cellipse cx='23' cy='34' rx='3.2' ry='4.2'/%3E%3Cellipse cx='41' cy='34' rx='3.2' ry='4.2'/%3E%3C/g%3E%3Cpath d='M28.5 41h7L32 45z' fill='%23F28B82' stroke-width='1.5'/%3E%3Cpath d='M32 45c-1 4-6 4-7 1M32 45c1 4 6 4 7 1M3 38l12 2M4 47l12-2M61 38l-12 2M60 47l-12-2' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      /* 옅은 발자국 바탕 무늬 */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cellipse cx='11' cy='29' rx='7' ry='9'/%3E%3Cellipse cx='24' cy='14' rx='7' ry='10'/%3E%3Cellipse cx='40' cy='14' rx='7' ry='10'/%3E%3Cellipse cx='53' cy='29' rx='7' ry='9'/%3E%3Cellipse cx='32' cy='45' rx='18' ry='14'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='%23C2410C' fill-opacity='0.07'%3E%3Cuse href='%23p' transform='translate(14 18) rotate(-20 16 16) scale(.55)'/%3E%3Cuse href='%23p' transform='translate(96 92) rotate(25 16 16) scale(.55)'/%3E%3C/g%3E%3C/svg%3E");
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "맑은 고딕", "malgun gothic", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.35; }
+
+    /* 발바닥 그림 공통 모양 */
+    #hero::before, h2::before, h3::after, button::before, .photo::before, .walk span, #contact::after {
+      content: "";
+      display: inline-block;
+      -webkit-mask: var(--paw) center / contain no-repeat;
+      mask: var(--paw) center / contain no-repeat;
+    }
+
+    /* 첫 화면 */
+    #hero {
+      padding: 32px 20px 24px;
+      border-radius: 0 0 40px 40px;
+      background: var(--soft);
+      text-align: center;
+    }
+    #hero::before { width: 72px; height: 72px; background: var(--accent); }
+    h1 { max-width: 11em; margin: 6px auto 14px; font-size: 30px; }
+    .walk { display: flex; justify-content: center; gap: 18px; }
+    .walk span { width: 26px; height: 26px; background: var(--accent); }
+    .walk span:nth-child(odd) { transform: translateY(6px) rotate(70deg); }
+    .walk span:nth-child(even) { transform: translateY(-6px) rotate(105deg); }
+
+    main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 48px; }
+    main > section + section { margin-top: 36px; }
+    h2 { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; font-size: 24px; }
+    h2::before { width: 28px; height: 28px; background: var(--accent); transform: rotate(-20deg); }
+
+    /* 필터 버튼 */
+    [role="group"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 480px; margin: 0 auto 20px; }
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 52px;
+      padding: 8px 6px;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button::before { width: 18px; height: 18px; background: var(--accent); }
+    button[aria-pressed="true"] { background: var(--accent); color: var(--card); box-shadow: 0 4px 10px rgba(194, 65, 12, 0.3); }
+    button[aria-pressed="true"]::before { background: var(--card); }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    /* 강아지·고양이 얼굴 캐릭터: "아이들" 제목 양옆과 필터 버튼 */
+    #animals-title::before, #animals-title::after,
+    button[data-filter="dog"]::before, button[data-filter="cat"]::before {
+      content: "";
+      flex: none;
+      -webkit-mask: none;
+      mask: none;
+      transform: none;
+    }
+    #animals-title::before, #animals-title::after { width: 52px; height: 52px; }
+    button[data-filter="dog"]::before, button[data-filter="cat"]::before { width: 28px; height: 28px; }
+    #animals-title::before, button[data-filter="dog"]::before { background: var(--dog) center / contain no-repeat; }
+    #animals-title::after, button[data-filter="cat"]::before { background: var(--cat) center / contain no-repeat; }
+    @media (max-width: 359px) {
+      button[data-filter] { flex-direction: column; gap: 2px; border-radius: 24px; }
+    }
+
+    /* 동물 카드 */
+    .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    article {
+      flex: 1 1 280px;
+      max-width: 420px;
+      padding: 14px 14px 12px;
+      border: 2px solid var(--soft);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 8px 20px rgba(59, 42, 30, 0.09);
+    }
+    .photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border-radius: 20px; background: var(--photo); }
+    .photo::before { width: 38%; aspect-ratio: 1; background: #BDBDBD; }
+    h3 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 8px; font-size: 24px; }
+    h3::after { width: 22px; height: 22px; background: var(--accent); transform: rotate(20deg); }
+
+    /* 항목마다 한 줄: 항목 이름 + 내용 */
+    article dl { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 0; }
+    article dt, article dd { margin: 0; padding: 9px 0; border-top: 2px dotted var(--soft); }
+    article dt { padding-right: 14px; font-weight: 700; }
+
+    /* 입양 절차 */
+    #process, #contact { max-width: 480px; margin-inline: auto; }
+    ol { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    ol li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 60px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--card);
+      box-shadow: 0 4px 12px rgba(59, 42, 30, 0.08);
+      font-weight: 700;
+      counter-increment: step;
+    }
+    ol li::before {
+      content: counter(step);
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--card);
+    }
+
+    /* 문의 */
+    #contact { padding: 24px 18px; border-radius: 28px; background: var(--soft); text-align: center; }
+    #contact::after { width: 40px; height: 40px; margin-top: 14px; background: var(--accent); }
+    #contact dl { display: grid; gap: 8px; margin: 0; }
+    #contact dt { margin-top: 6px; font-weight: 700; }
+    #contact dd { margin: 0; padding: 10px 16px; border-radius: 999px; background: var(--card); font-weight: 700; }
+    #contact a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: -10px -16px; border-radius: 999px; background: var(--accent); color: var(--card); font-size: 20px; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -19,6 +174,7 @@
   <!-- 1. 첫 화면 -->
   <header id="hero">
     <h1>다시봄 보호소 입양 안내</h1>
+    <div class="walk" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   </header>
 
   <main>
@@ -33,44 +189,46 @@
         <button type="button" data-filter="cat" aria-pressed="false">고양이</button>
       </div>
 
-      <article id="choco" data-type="dog" aria-labelledby="choco-name">
-        <div class="photo">(사진 자리)</div>
-        <h3 id="choco-name">초코</h3>
-        <dl>
-          <dt>구분</dt><dd>강아지</dd>
-          <dt>품종</dt><dd>믹스견</dd>
-          <dt>나이</dt><dd>2살</dd>
-          <dt>성격</dt><dd>온순함, 산책 좋아함</dd>
-          <dt>건강</dt><dd>중성화 완료</dd>
-          <dt>참고</dt><dd>정보 없음</dd>
-        </dl>
-      </article>
+      <div class="cards">
+        <article id="choco" data-type="dog" aria-labelledby="choco-name">
+          <div class="photo" role="img" aria-label="초코 사진 자리"></div>
+          <h3 id="choco-name">초코</h3>
+          <dl>
+            <dt>구분</dt><dd>강아지</dd>
+            <dt>품종</dt><dd>믹스견</dd>
+            <dt>나이</dt><dd>2살</dd>
+            <dt>성격</dt><dd>온순함, 산책 좋아함</dd>
+            <dt>건강</dt><dd>중성화 완료</dd>
+            <dt>참고</dt><dd>정보 없음</dd>
+          </dl>
+        </article>
 
-      <article id="cheese" data-type="cat" aria-labelledby="cheese-name">
-        <div class="photo">(사진 자리)</div>
-        <h3 id="cheese-name">치즈</h3>
-        <dl>
-          <dt>구분</dt><dd>고양이</dd>
-          <dt>품종</dt><dd>코숏</dd>
-          <dt>나이</dt><dd>8개월</dd>
-          <dt>성격</dt><dd>애교 많음</dd>
-          <dt>건강</dt><dd>예방접종 완료</dd>
-          <dt>참고</dt><dd>다른 고양이와 합사 가능</dd>
-        </dl>
-      </article>
+        <article id="cheese" data-type="cat" aria-labelledby="cheese-name">
+          <div class="photo" role="img" aria-label="치즈 사진 자리"></div>
+          <h3 id="cheese-name">치즈</h3>
+          <dl>
+            <dt>구분</dt><dd>고양이</dd>
+            <dt>품종</dt><dd>코숏</dd>
+            <dt>나이</dt><dd>8개월</dd>
+            <dt>성격</dt><dd>애교 많음</dd>
+            <dt>건강</dt><dd>예방접종 완료</dd>
+            <dt>참고</dt><dd>다른 고양이와 합사 가능</dd>
+          </dl>
+        </article>
 
-      <article id="bori" data-type="dog" aria-labelledby="bori-name">
-        <div class="photo">(사진 자리)</div>
-        <h3 id="bori-name">보리</h3>
-        <dl>
-          <dt>구분</dt><dd>강아지</dd>
-          <dt>품종</dt><dd>푸들</dd>
-          <dt>나이</dt><dd>5살</dd>
-          <dt>성격</dt><dd>정보 없음</dd>
-          <dt>건강</dt><dd>예방접종 완료</dd>
-          <dt>참고</dt><dd>나이 있는 반려인에게 추천</dd>
-        </dl>
-      </article>
+        <article id="bori" data-type="dog" aria-labelledby="bori-name">
+          <div class="photo" role="img" aria-label="보리 사진 자리"></div>
+          <h3 id="bori-name">보리</h3>
+          <dl>
+            <dt>구분</dt><dd>강아지</dd>
+            <dt>품종</dt><dd>푸들</dd>
+            <dt>나이</dt><dd>5살</dd>
+            <dt>성격</dt><dd>정보 없음</dd>
+            <dt>건강</dt><dd>예방접종 완료</dd>
+            <dt>참고</dt><dd>나이 있는 반려인에게 추천</dd>
+          </dl>
+        </article>
+      </div>
     </section>
 
     <!-- 3. 입양 절차 -->
