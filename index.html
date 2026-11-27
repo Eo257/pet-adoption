@@ -122,6 +122,13 @@
       background: var(--card);
       box-shadow: 0 8px 20px rgba(59, 42, 30, 0.09);
     }
+    /* 넓은 화면: 줄이 바뀌거나 필터를 골라도 카드 너비를 똑같이 맞춘다 */
+    @media (min-width: 620px) {
+      article { flex: 0 1 calc((100% - 18px) / 2); }
+    }
+    @media (min-width: 920px) {
+      article { flex-basis: calc((100% - 36px) / 3); }
+    }
     .photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; border-radius: 20px; background: var(--photo); }
     .photo::before { width: 38%; aspect-ratio: 1; background: #BDBDBD; }
     h3 { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 8px; font-size: 24px; }
